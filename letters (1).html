@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five Letters for Five Months</title>
+<style>
+:root{--rose:#b76e79;--ink:#49383d;--paper:#fffaf8;--muted:#927c80}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:30px 16px;display:grid;place-items:center;color:var(--ink);background:radial-gradient(circle at 15% 15%,#f6dfe2,transparent 32%),radial-gradient(circle at 85% 85%,#f3e5dc,transparent 30%),#fdf5f2;font-family:Georgia,serif}
+.wrap{width:min(100%,680px)}.intro{text-align:center;margin-bottom:22px}.eyebrow{color:var(--rose);letter-spacing:.22em;text-transform:uppercase;font:11px Arial}.intro h1{font-size:clamp(30px,7vw,46px);font-weight:normal;line-height:1.1;margin:10px 0 6px}.subtitle,.hint{color:var(--muted);font:13px Arial}
+.envelope-area{text-align:center;margin:26px 0}.envelope{width:190px;height:125px;position:relative;border:1px solid #e6c4c5;border-radius:8px;background:#f1d8d8;cursor:pointer;box-shadow:0 12px 28px #8b59601c}.flap{position:absolute;inset:0 0 auto;height:68px;background:#f7e6e4;clip-path:polygon(0 0,100% 0,50% 100%)}.heart{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);color:var(--rose);font-size:27px}.hint{margin-top:12px}
+.letters{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0}.letter-btn{border:1px solid #e8cfd0;background:#fffaf8;color:var(--rose);border-radius:10px;padding:13px 4px;cursor:pointer;font:12px Arial}.letter-btn.active,.letter-btn:hover{background:var(--rose);color:white}
+.paper{display:none;background:var(--paper);border:1px solid #f0dfdc;border-radius:14px;padding:clamp(22px,6vw,42px);box-shadow:0 16px 40px #8b596014}.paper.show{display:block}.number{color:var(--rose);letter-spacing:.18em;text-transform:uppercase;font:10px Arial}h2{font-weight:normal;font-size:clamp(23px,5vw,30px);margin:10px 0 24px}.body-copy{font-size:16px;line-height:1.9;white-space:pre-line}.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}.nav button{border:1px solid #e8cfd0;border-radius:999px;padding:10px 18px;background:transparent;color:var(--rose);cursor:pointer;font:12px Arial}.nav button:disabled{opacity:.35;cursor:default}footer{text-align:center;color:var(--muted);font:11px Arial;margin-top:28px}
+@media(max-width:420px){.letters{gap:5px}.letter-btn{font-size:10px;padding:12px 2px}.body-copy{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="intro"><div class="eyebrow">A little something for you</div><h1>Five Letters<br>for Five Months</h1><div class="subtitle">Untuk lima bulan yang berarti ♡</div></header>
+<div class="envelope-area"><button class="envelope" onclick="openLetter(0)" aria-label="Buka surat pertama"><span class="flap"></span><span class="heart">♥</span></button><div class="hint">Pilih satu surat kecil untuk dibaca</div></div>
+<nav class="letters" aria-label="Pilih surat">
+<button class="letter-btn active" onclick="openLetter(0)">Letter 01</button><button class="letter-btn" onclick="openLetter(1)">Letter 02</button><button class="letter-btn" onclick="openLetter(2)">Letter 03</button><button class="letter-btn" onclick="openLetter(3)">Letter 04</button><button class="letter-btn" onclick="openLetter(4)">Letter 05</button>
+</nav>
+<article class="paper show" id="paper" aria-live="polite"><div class="number" id="number">Letter 01</div><h2 id="heading"></h2><div class="body-copy" id="copy"></div><div class="nav"><button id="prev" onclick="move(-1)" disabled>← Sebelumnya</button><button id="next" onclick="move(1)">Selanjutnya →</button></div></article>
+<footer>Dibuat dengan sepenuh hati ♡</footer>
+</main>
+<script>
+const letters=[
+{title:"Since You Came Into My Life",body:`Lima bulan mungkin terdengar sederhana bagi sebagian orang, tapi bagiku ada banyak hal yang terasa beda semenjak kamu hadir. Ada seseorang yang kini menjadi bagian dari hari-hariku, seseorang yang namanya bisa tiba-tiba terlintas saat aku sedang melakukan apa pun.
+
+Aku suka bagaimana kehadiranmu perlahan menjadi sesuatu yang kutunggu. Bahkan tanpa melakukan hal istimewa, mengetahui bahwa kamu ada saja sudah cukup membuat hariku terasa lebih lengkap.
+
+Terima kasih sudah menjadi bagian dari hidupku. Aku senang karena dari sekian banyak kemungkinan, ternyata aku bisa mengenal dan menyayangimu sedalam ini.`},
+{title:"The Little Things I Love About You",body:`Ada banyak hal tentangmu yang mungkin ngga kamu sadari, tapi diam-diam kusukai. Cara kamu bercerita, kebiasaan-kebiasaan kecilmu, responsmu terhadap sesuatu, sampai hal sederhana yang mungkin menurutmu biasa saja.
+
+Aku mau terus mengenal semua itu. Bukan cuma hal-hal yang mudah diperlihatkan kepada orang lain, tapi juga sisi dirimu yang mungkin jarang kamu ceritakan.
+
+Aku ngga mau hanya mengenalmu sebagai seseorang yang kusayangi. Aku juga ingin mengenalmu sebagai dirimu sendiri, dengan segala keunikan yang membuatmu menjadi dirimu sendiri.`},
+{title:"A Safe Place for You",body:`Kalau suatu hari dunia terasa terlalu lelah, semoga kamu ingat bahwa kamu tidak harus selalu terlihat kuat di depanku. Kamu boleh bercerita, boleh diam, boleh beristirahat, dan boleh menjadi dirimu sendiri tanpa perlu merasa harus menyenangkan siapa pun.
+
+Aku mungkin tidak selalu punya jawaban untuk setiap hal yang kamu hadapi. Namun, aku ingin menjadi seseorang yang bisa kamu temui saat kamu butuh tempat untuk pulang sejenak.
+
+Jangan lupa jaga diri, ya. Aku mau kamu bahagia, bukan cuma saat sama sama aku, tapi juga saat kamu menjalani duniamu sendiri.`},
+{title:"All the Little Things We'll Do",body:`Aku punya banyak keinginan sederhana tentang kita. Ingin punya lebih banyak cerita untuk dikenang, mencoba hal-hal baru bersama, dan menghabiskan waktu tanpa harus selalu memikirkan sesuatu yang besar.
+
+Aku mau suatu hari nanti kita bisa melihat kembali perjalanan ini dan tersenyum karena ternyata ada begitu banyak momen kecil yang berhasil kita kumpulkan.
+
+Ngga harus selalu sempurna. Ngga harus selalu mewah. Aku cuma mau ada kamu dalam banyak cerita yang kelak akan menjadi kenangan kesukaanku.`},
+{title:"Here's to More Months Together",body:`Happy 5th Month, sayang.
+
+Aku tau perjalanan kita masih panjang dan masih banyak hal yang belum kita ketahui tentang satu sama lain. Masih ada cerita yang belum sempat diceritakan, dan pengalaman yang belum kita rasakan bersama.
+
+Aku ngga tau persis seperti apa bulan-bulan berikutnya bakal berjalan. Tapi, aku berharap kita masih punya kesempatan untuk mengisi lebih banyak halaman dengan cerita kita sendiri.
+
+Terima kasih sudah menjadi seseorang yang begitu berarti dalam hidupku. Semoga lima bulan ini bukan cuma sesuatu yang kita rayakan hari ini, melainkan awal dari banyak tanggal lain yang bakal kita sambut bersama.
+
+Kalau nanti ada yang bertanya apa salah satu hal baik yang terjadi dalam hidupku, aku akan selalu punya satu jawaban, yaitu mengenalmu.`}
+];
+let current=0;
+function openLetter(i){current=i;const l=letters[i];document.getElementById("number").textContent="Letter 0"+(i+1);document.getElementById("heading").textContent=l.title;document.getElementById("copy").textContent=l.body;document.querySelectorAll(".letter-btn").forEach((b,n)=>b.classList.toggle("active",n===i));document.getElementById("prev").disabled=i===0;document.getElementById("next").disabled=i===4;document.getElementById("next").textContent=i===4?"Selesai ♡":"Selanjutnya →";document.getElementById("paper").classList.remove("show");void document.getElementById("paper").offsetWidth;document.getElementById("paper").classList.add("show")}
+function move(d){const n=current+d;if(n>=0&&n<letters.length)openLetter(n)}
+openLetter(0);
+</script>
+</body>
+</html>
